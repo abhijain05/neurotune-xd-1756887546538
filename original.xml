@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="MaterialDataView">
+    <Title>Material Data</Title>
+    <Layout>
+      <MatrixLayout id="viewRootLayout" columns="1" cellPadding="3" cellSpacing="3"/>
+    </Layout>
+    
+    <!-- Top-left dropdown and 'More' button (part of application header, but included as per "ALL visible UI elements") -->
+    <FlowLayout id="appHeaderElements" width="100%" hAlign="Begin">
+        <LayoutData>
+            <MatrixData row="1" col="1" colSpan="1"/>
+        </LayoutData>
+        <DropDownByIndex id="mainDropdown" width="10rem" selectedKey="{/HeaderData/SelectedDropdownKey}" onSelect="onSelectDropdown">
+            <items>
+                <DropDownByIndexItem key="VAL1" text="Value 1"/>
+                <DropDownByIndexItem key="VAL2" text="Value 2"/>
+                <DropDownByIndexItem key="VAL3" text="Value 3"/>
+            </items>
+        </DropDownByIndex>
+        <Button id="moreButton" text="More" design="Transparent" onAction="onActionMore"/>
+    </FlowLayout>
+
+    <Group id="materialDataGroup" text="Material Data" design="Standard" width="60%">
+      <LayoutData>
+        <MatrixData row="2" col="1" colSpan="1" vAlign="TOP"/>
+      </LayoutData>
+      <FormContainer id="materialDataForm">
+        <FormElement id="feMaterialNumber" labelFor="materialNumberInput">
+          <Label id="labelMaterialNumber" text="Material NUMBER:"/>
+          <FlowLayout>
+            <InputField id="materialNumberInput" value="{/MaterialData/MaterialNumber}" width="15rem" onEnter="onActionSearchMaterial" tooltip="Enter Material Number"/>
+            <Button id="searchMaterialButton" text="" imageSource="~Icon/search" tooltip="Search" onAction="onActionSearchMaterial"/>
+          </FlowLayout>
+        </FormElement>
+        <FormElement id="feCreatedOn" labelFor="createdOnInput">
+          <Label id="labelCreatedOn" text="Created On:"/>
+          <InputField id="createdOnInput" value="{/MaterialData/CreatedOn}" displayFormat="DATE" width="8rem" onEnter="onInputCreatedOn" tooltip="Creation Date"/>
+        </FormElement>
+        <FormElement id="feCreatedTime" labelFor="createdTimeInput">
+          <Label id="labelCreatedTime" text="Created Time:"/>
+          <FlowLayout>
+            <InputField id="createdTimeInput" value="{/MaterialData/CreatedTime}" displayFormat="TIME" width="8rem" onEnter="onInputCreatedTime" tooltip="Creation Time"/>
+            <CheckBox id="checkbox1" text="CHECKBOX 1" checked="{/MaterialData/Checkbox1Selected}" onAction="onToggleCheckbox1"/>
+          </FlowLayout>
+        </FormElement>
+        <FormElement id="feCreatedBy" labelFor="createdByInput">
+          <Label id="labelCreatedBy" text="Created By:"/>
+          <InputField id="createdByInput" value="{/MaterialData/CreatedBy}" width="15rem" onEnter="onInputCreatedBy" tooltip="Creator"/>
+        </FormElement>
+        <FormElement id="feMaterialType" labelFor="materialTypeInput">
+          <Label id="labelMaterialType" text="Material type:"/>
+          <FlowLayout>
+            <InputField id="materialTypeInput" value="{/MaterialData/MaterialType}" width="8rem" onEnter="onInputMaterialType" tooltip="Material Type"/>
+            <CheckBox id="checkbox2" text="CHECKBOX 2" checked="{/MaterialData/Checkbox2Selected}" onAction="onToggleCheckbox2"/>
+          </FlowLayout>
+        </FormElement>
+        <FormElement id="feMaterialGroup" labelFor="materialGroupInput">
+          <Label id="labelMaterialGroup" text="Material Group:"/>
+          <InputField id="materialGroupInput" value="{/MaterialData/MaterialGroup}" width="15rem" onEnter="onInputMaterialGroup" tooltip="Material Group"/>
+        </FormElement>
+        <FormElement id="feRadioGroup">
+          <Label id="labelRadioGroup" text=""/> <!-- Empty label for alignment -->
+          <RadioButtons id="materialRadioGroup" selectedKey="{/MaterialData/SelectedRadio}" onSelect="onSelectRadio">
+            <items>
+              <RadioButton id="radio1" key="RADIO1" text="radio1"/>
+              <RadioButton id="radio2" key="RADIO2" text="radio2"/>
+              <RadioButton id="radio3" key="RADIO3" text="radio3"/>
+            </items>
+          </RadioButtons>
+        </FormElement>
+      </FormContainer>
+    </Group>
+
+    <FlowLayout id="actionButtonsFlowLayout" width="100%" hAlign="End">
+      <LayoutData>
+        <MatrixData row="3" col="1" colSpan="1"/>
+      </LayoutData>
+      <Button id="getDataButton" text="GET DATA" design="Emphasized" onAction="onActionGetData"/>
+      <Button id="exitButton" text="EXIT" onAction="onActionExit"/>
+    </FlowLayout>
+    <MessageArea id="messageArea" width="100%" maxVisibleMessages="1" design="Transparent">
+        <LayoutData>
+            <MatrixData row="4" col="1" colSpan="1"/>
+        </LayoutData>
+    </MessageArea>
+  </View>
+  <Controller name="MaterialDataViewController">
+    <Methods>
+      <Method name="onActionSearchMaterial" handler="MaterialDataViewController.onActionSearchMaterial">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onActionGetData" handler="MaterialDataViewController.onActionGetData">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onActionExit" handler="MaterialDataViewController.onActionExit">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onSelectRadio" handler="MaterialDataViewController.onSelectRadio">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onToggleCheckbox1" handler="MaterialDataViewController.onToggleCheckbox1">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onToggleCheckbox2" handler="MaterialDataViewController.onToggleCheckbox2">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onInputCreatedOn" handler="MaterialDataViewController.onInputCreatedOn">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onInputCreatedTime" handler="MaterialDataViewController.onInputCreatedTime">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onInputCreatedBy" handler="MaterialDataViewController.onInputCreatedBy">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onInputMaterialType" handler="MaterialDataViewController.onInputMaterialType">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onInputMaterialGroup" handler="MaterialDataViewController.onInputMaterialGroup">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onSelectDropdown" handler="MaterialDataViewController.onSelectDropdown">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+      <Method name="onActionMore" handler="MaterialDataViewController.onActionMore">
+        <Parameters>
+          <Parameter name="event" type="com.sap.tc.webdynpro.clientserver.uielements.events.WDEvent"/>
+        </Parameters>
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>

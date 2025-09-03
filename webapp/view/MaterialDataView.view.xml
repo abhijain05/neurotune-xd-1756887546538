@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.MaterialDataView"
+  displayBlock="true">
+  <Page title="MaterialDataView" enableScrolling="true">
+    <content>
+      <Title id="title_udic0est" text="Material Data"/>
+      <Text id="layout_qk3b0sfn"/>
+      <form:SimpleForm id="appHeaderElements" width="100%">
+        <layout:VerticalLayout id="layoutdata_1qygphzp">
+          <form:FormElement id="matrixdata_06aixpnu">
+          </form:FormElement>
+        </layout:VerticalLayout>
+        <Select id="mainDropdown" width="10rem">
+          <Text id="items_jnj8bt1w"/>
+        </Select>
+        <Button id="moreButton" text="More" press="onOnActionMore"/>
+      </form:SimpleForm>
+      <form:SimpleForm id="actionButtonsFlowLayout" width="100%">
+        <layout:VerticalLayout id="layoutdata_jf0cyop2">
+          <form:FormElement id="matrixdata_4li0xydh">
+          </form:FormElement>
+        </layout:VerticalLayout>
+        <Button id="getDataButton" text="GET DATA" press="onOnActionGetData"/>
+        <Button id="exitButton" text="EXIT" press="onOnActionExit"/>
+      </form:SimpleForm>
+      <form:FormContainer id="materialDataGroup" text="Material Data" width="60%">
+      </form:FormContainer>
+      <MessagePopover id="messageArea" width="100%"/>
+    </content>
+  </Page>
+</mvc:View>
